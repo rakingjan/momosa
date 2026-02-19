@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
+import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -11,7 +12,7 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Location",
-    details: ["Raghuvanahalli, Bangalore, Karnataka", "India - 560049"],
+    details: ["Raghuvanahalli, Bangalore, Karnataka", "India-560049"],
   },
   {
     icon: Phone,
@@ -47,26 +48,63 @@ const Contact = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const contactSchema = z.object({
+    name: z.string().trim().min(1, "Name is required").max(100, "Name too long"),
+    email: z.string().trim().email("Invalid email").max(255, "Email too long"),
+    phone: z.string().max(20, "Phone number too long").optional().or(z.literal("")),
+    subject: z.string().trim().min(1, "Subject is required").max(200, "Subject too long"),
+    message: z.string().trim().min(1, "Message is required").max(2000, "Message too long"),
+  });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const result = contactSchema.safeParse(formData);
+    if (!result.success) {
+      toast({
+        title: "Validation Error",
+        description: result.error.errors[0]?.message || "Please check your inputs.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: "c423187a-f8dd-4708-8538-d10caa49e0c2",
+          name: result.data.name,
+          email: result.data.email,
+          phone: result.data.phone || "Not provided",
+          subject: result.data.subject,
+          message: result.data.message,
+        }),
+      });
 
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for contacting us. We'll get back to you soon!",
-    });
+      const data = await response.json();
 
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      subject: "",
-      message: "",
-    });
-    setIsSubmitting(false);
+      if (data.success) {
+        toast({
+          title: "Message Sent!",
+          description: "Thank you for contacting us. We'll get back to you soon!",
+        });
+        setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+      } else {
+        throw new Error(data.message || "Submission failed");
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again later.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -214,7 +252,7 @@ const Contact = () => {
                         type="tel"
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+91 12345 67890"
+                        placeholder="+91 98765 43210"
                         className="bg-background"
                       />
                     </div>
