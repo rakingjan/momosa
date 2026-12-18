@@ -11,7 +11,7 @@ import tandooriImage from "@/assets/menu-tandoori.jpg";
 const stats = [
   { icon: MapPin, value: "5", label: "Stalls in Bangalore" },
   { icon: TrendingUp, value: "50+", label: "Target by 2026" },
-  { icon: Users, value: "1 Lakh", label: "Franchise Investment" },
+  { icon: Users, value: "2.25 Lakh", label: "Franchise Investment" },
   { icon: ChefHat, value: "20+", label: "Menu Varieties" },
 ];
 
@@ -262,7 +262,7 @@ const Index = () => {
             className="gradient-hero rounded-3xl p-12 md:p-16 text-center glow-orange"
           >
             <h2 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
-              Start Your Business in Just ₹1 Lakh
+              Start Your Business in Just ₹2.25 Lakh
             </h2>
             <p className="text-lg text-primary-foreground/90 max-w-2xl mx-auto mb-8">
               Join The Momosa Hub family and start your entrepreneurial journey.

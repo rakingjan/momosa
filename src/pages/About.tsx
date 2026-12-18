@@ -29,7 +29,7 @@ const values = [
 const milestones = [
   { year: "Nov'25", title: "The Beginning", description: "Launched our first stall in Bangalore" },
   { year: "1 Month", title: "Rapid Expansion", description: "Grew to 5 stalls across the city" },
-  { year: "Dec'25", title: "Franchise Launch", description: "Opening franchise opportunities at ₹1 Lakh" },
+  { year: "Dec'25", title: "Franchise Launch", description: "Opening franchise opportunities at ₹2.25 Lakh" },
   { year: "2026", title: "Vision 50", description: "Target of 50+ stalls across India" },
 ];
 
@@ -211,7 +211,7 @@ const About = () => {
               <p className="text-lg text-muted-foreground leading-relaxed mb-8">
                 We're not just building a food chain – we're creating a movement.
                 By 2026, The Momosa Hub will have 50+ stalls across India, each one
-                owned by an entrepreneur who started their journey with just ₹1 Lakh.
+                owned by an entrepreneur who started their journey with just ₹2.25 Lakh.
                 Our mission is to make momo love accessible to everyone while
                 empowering individuals to become successful business owners.
               </p>

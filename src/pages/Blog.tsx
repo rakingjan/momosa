@@ -30,7 +30,7 @@ const blogPosts = [
     id: 3,
     title: "Franchise Success: Meet Our First Partners",
     excerpt:
-      "Read inspiring stories from our franchise partners who started their entrepreneurial journey with just ₹1 Lakh investment.",
+      "Read inspiring stories from our franchise partners who started their entrepreneurial journey with just ₹2.25 Lakh investment.",
     author: "Business Team",
     date: "January 5, 2025",
     category: "Franchise",
