@@ -47,7 +47,7 @@ const steps = [
 const faqs = [
   {
     question: "What is the total investment required?",
-    answer: "The total investment starts at just ₹1 Lakh, which includes stall setup, initial inventory, training, and branding materials.",
+    answer: "The total investment starts at just ₹2.25 Lakh, which includes stall setup, initial inventory, training, and branding materials.",
   },
   {
     question: "Do I need prior food business experience?",
@@ -99,7 +99,7 @@ const Franchise = () => {
               className="font-display text-5xl md:text-6xl font-bold text-secondary-foreground mb-6"
             >
               Start Your Business in Just{" "}
-              <span className="text-gradient-orange">₹1 Lakh</span>
+              <span className="text-gradient-orange">₹2.25 Lakh</span>
             </motion.h1>
 
             <motion.p
@@ -141,7 +141,7 @@ const Franchise = () => {
             >
               <h2 className="font-display text-4xl font-bold text-foreground mb-6">
                 What You Get with{" "}
-                <span className="text-gradient-orange">₹1 Lakh</span>
+                <span className="text-gradient-orange">₹2.25 Lakh</span>
               </h2>
               <p className="text-muted-foreground mb-8">
                 We've designed our franchise model to minimize your risk and
@@ -177,7 +177,7 @@ const Franchise = () => {
             >
               <span className="text-6xl mb-4 block">💰</span>
               <h3 className="font-display text-5xl md:text-6xl font-bold text-primary-foreground mb-4">
-                ₹1 Lakh
+                ₹2.25 Lakh
               </h3>
               <p className="text-primary-foreground/90 text-lg mb-6">
                 All-inclusive franchise investment
